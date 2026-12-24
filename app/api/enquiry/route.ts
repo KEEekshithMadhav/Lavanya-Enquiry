@@ -8,23 +8,17 @@ const phonePattern = /^[+0-9()\s-]{10,16}$/;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const allowedBudgets = new Set([
   '',
-  'Below ₹1 Cr',
   '₹1 Cr – ₹2.5 Cr',
   '₹1 Cr - ₹2.5 Cr',
   '₹3 Cr – ₹5 Cr',
   '₹3 Cr - ₹5 Cr',
   'Above ₹5 Cr',
-  'Below 1CR',
   '1CR-2.5CR',
   '1CR - 2.5CR',
   '3-5CR',
   '3 - 5CR',
   'ABOVE 5CR',
   'Not decided',
-  'Below ₹50 lakh',
-  '₹50–75 lakh',
-  '₹75 lakh–₹1 crore',
-  'Above ₹1 crore',
 ]);
 const allowedPurposes = new Set([
   '',

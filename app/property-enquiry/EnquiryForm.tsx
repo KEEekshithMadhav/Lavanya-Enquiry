@@ -206,7 +206,6 @@ export default function EnquiryForm({
           Budget range
           <select name="budget" defaultValue="">
             <option value="">Choose Your Budget</option>
-            <option>Below ₹1 Cr</option>
             <option>₹1 Cr – ₹2.5 Cr</option>
             <option>₹3 Cr – ₹5 Cr</option>
             <option>Above ₹5 Cr</option>
