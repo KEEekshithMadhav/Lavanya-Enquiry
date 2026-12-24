@@ -1,54 +1,61 @@
 export interface ConsultantConfig {
+  slug: string;
   name: string;
-  title: string;
   organization: string;
   domain: string;
-  whatsapp: {
-    /**
-     * Central WhatsApp number configuration.
-     * Include country code without '+' or spaces (e.g. "919876543210").
-     * Currently uses a placeholder until Lavanya's actual number is provided.
-     */
-    phoneNumber: string;
-    isPlaceholder: boolean;
-    defaultMessage: string;
+  siteUrl: string;
+  mainWebsiteUrl: string;
+  source: string;
+  logo: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
   };
-  contact: {
-    phoneDisplay: string;
-    emailDisplay: string;
-    locationDisplay: string;
-    availabilityDisplay: string;
-    hasConfiguredPhone: boolean;
-    hasConfiguredEmail: boolean;
-    hasConfiguredLocation: boolean;
+  metadata: {
+    title: string;
+    description: string;
+  };
+  copy: {
+    eyebrow: string;
+    heroLeadBefore: string;
+    heroHighlightOne: string;
+    heroLeadMiddle: string;
+    heroHighlightTwo: string;
+    heroDescription: string;
   };
 }
 
-const configuredWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() ?? "";
-const configuredPhone = process.env.NEXT_PUBLIC_CONSULTANT_PHONE?.trim() ?? "";
-const configuredEmail = process.env.NEXT_PUBLIC_CONSULTANT_EMAIL?.trim() ?? "";
-const configuredOffice = process.env.NEXT_PUBLIC_CONSULTANT_OFFICE?.trim() ?? "";
-const configuredHours = process.env.NEXT_PUBLIC_CONSULTANT_HOURS?.trim() ?? "";
-
+/**
+ * Central consultant configuration for NexHouz enquiry portals.
+ * Swap or parameterize this profile when creating portals for Kusum or Cecil.
+ */
 export const consultantConfig: ConsultantConfig = {
-  name: "Lavanya",
-  title: "Property Consultant",
-  organization: "NexHouz",
-  domain: "https://lavanya.nexhouz.com",
-  whatsapp: {
-    // Placeholder number until official consultant WhatsApp contact is confirmed
-    phoneNumber: configuredWhatsApp || "910000000000",
-    isPlaceholder: !configuredWhatsApp,
-    defaultMessage:
-      "Hello Lavanya, I visited the NexHouz enquiry website and would like to know more about property opportunities.",
+  slug: 'lavanya',
+  name: 'Lavanya',
+  organization: 'NexHouz',
+  domain: 'lavanya.nexhouz.com',
+  siteUrl: 'https://lavanya.nexhouz.com',
+  mainWebsiteUrl: 'https://nexhouz.com/',
+  source: 'lavanya.nexhouz.com',
+  logo: {
+    src: '/images/nexhouz-logo.png',
+    alt: 'NexHouz',
+    width: 1385,
+    height: 624,
   },
-  contact: {
-    phoneDisplay: configuredPhone || "Contact number to be configured",
-    emailDisplay: configuredEmail || "Email address to be configured",
-    locationDisplay: configuredOffice || "Advisory desk details to be configured",
-    availabilityDisplay: configuredHours || "By enquiry & scheduled consultation",
-    hasConfiguredPhone: Boolean(configuredPhone),
-    hasConfiguredEmail: Boolean(configuredEmail),
-    hasConfiguredLocation: Boolean(configuredOffice),
+  metadata: {
+    title: 'Lavanya | NexHouz Property Enquiry',
+    description:
+      'Explore property opportunities with Lavanya at NexHouz and submit your requirements for personalized guidance.',
+  },
+  copy: {
+    eyebrow: 'NEXHOUZ · LAVANYA PROPERTY ENQUIRIES',
+    heroLeadBefore: 'Let’s find the right ',
+    heroHighlightOne: 'NexHouz',
+    heroLeadMiddle: ' property ',
+    heroHighlightTwo: 'for you.',
+    heroDescription:
+      'Looking for your next home or investment in Hyderabad? Share a few details with Lavanya at NexHouz and our team will help you explore suitable options.',
   },
 };

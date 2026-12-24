@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NexHouz — Lavanya Property Enquiry Website
 
-## Getting Started
+A focused, mobile-first lead capture page for **NexHouz** consultant **Lavanya** (`lavanya.nexhouz.com`).
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Predominantly white and light-grey interface styled around the official NexHouz logo (`#CD1F28` primary red, `#CA1824` secondary red, `#111111` black, `#FFFFFF` white, `#F5F5F5` light grey).
+- Focused split enquiry layout with 3-segment progress indicator, form validation, honeypot spam protection, and privacy notice (`/privacy`).
+- Instagram source and UTM campaign/content attribution (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`).
+- Server-side forwarding via `/api/enquiry` to Lavanya's Google Sheet (`Timestamp | Full Name | Mobile | Email | Budget Range | Purpose | Additional Details | Source`) and `WYLTO_WEBHOOK_URL` (server-side environment variable).
+- Reusable consultant profile in `config/consultant.ts` for future consultant portals (e.g. Kusum, Cecil).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install Node.js 20+.
+2. Copy `.env.example` to `.env.local`.
+3. Set `GOOGLE_SHEET_URL` to Lavanya's Google Apps Script Web App URL and `WYLTO_WEBHOOK_URL` to Lavanya's approved Wylto CRM webhook.
+4. Run `npm install`, then `npm run dev`.
+5. Open `http://localhost:3000/property-enquiry`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Instagram link examples
 
-## Learn More
+Bio:
+`https://lavanya.nexhouz.com/property-enquiry?utm_source=instagram&utm_medium=organic_social&utm_campaign=profile_bio`
 
-To learn more about Next.js, take a look at the following resources:
+Campaign / Reel:
+`https://lavanya.nexhouz.com/property-enquiry?utm_source=instagram&utm_medium=organic_social&utm_campaign=property_enquiry&utm_content=reel`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Subdomain deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Import this repository into Vercel.
+2. Add `lavanya.nexhouz.com` under Vercel Project Settings → Domains.
+3. Configure `WYLTO_WEBHOOK_URL` and `GOOGLE_SHEET_URL` as server-side environment variables (never prefix with `NEXT_PUBLIC_`).
+4. Review `/privacy` with company legal counsel before launch.
